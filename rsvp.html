@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Подтвердите присутствие</h1>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="program.html">Программа</a>
+        <a href="place.html">Место</a>
+    </nav>
+</header>
+<section>
+    <p>Пожалуйста, заполните форму ниже, чтобы мы знали, что вы с нами!</p>
+    <form id="rsvpForm" action="https://formspree.io/f/movlyzkp" method="POST">
+        <label>Ваше имя:
+            <input type="text" name="name" required>
+        </label>
+        <label>Email:
+            <input type="email" name="_replyto" required>
+        </label>
+        <label>Вы будете?
+            <select name="attendance" required>
+                <option value="">Выберите...</option>
+                <option value="Да">Да</option>
+                <option value="Нет">Нет</option>
+            </select>
+        </label>
+        <label>Комментарий:
+            <textarea name="message"></textarea>
+        </label>
+        <button type="submit">Отправить</button>
+        <p id="formMsg" style="display:none; color:green; font-weight:bold;">Спасибо! Мы получили ваш ответ.</p>
+    </form>
+</section>
+<footer>
+    &copy; 2026 Николай и Валерия
+</footer>
+<script>
+document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+    const res = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+        document.getElementById('formMsg').style.display = 'block';
+        form.reset();
+    } else {
+        alert('Ошибка при отправке. Попробуйте ещё раз.');
+    }
+});
+</script>
+</body>
+</html>

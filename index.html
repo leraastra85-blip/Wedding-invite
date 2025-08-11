@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Николай и Валерия - Приглашение</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <h1>Николай и Валерия</h1>
+    <p>С особым трепетом приглашаем вас на наш первый семейный праздник — НАШУ СВАДЬБУ!</p>
+    <nav>
+        <a href="program.html">Программа</a>
+        <a href="place.html">Место</a>
+        <a href="rsvp.html">RSVP</a>
+    </nav>
+</header>
+<section>
+    <p>Нам будет невероятно приятно разделить с вами этот важный день!</p>
+    <p><strong>Дата свадьбы:</strong> 25.04.2026</p>
+<div class="countdown">
+  <div class="time-box"><span id="days">0</span><small>Дней</small></div>
+  <div class="time-box"><span id="hours">0</span><small>Часов</small></div>
+  <div class="time-box"><span id="minutes">0</span><small>Минут</small></div>
+  <div class="time-box"><span id="seconds">0</span><small>Секунд</small></div>
+</div>
+<script>
+const weddingDate = new Date("Apr 25, 2026 17:00:00").getTime();
+const timer = setInterval(function(){
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+  if (distance <= 0) {
+    clearInterval(timer);
+    document.querySelector('.countdown').innerHTML = "<strong>Свадьба уже началась!</strong>";
+    return;
+  }
+  document.getElementById("days").textContent = Math.floor(distance / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").textContent = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  document.getElementById("minutes").textContent = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  document.getElementById("seconds").textContent = Math.floor((distance % (1000 * 60)) / 1000);
+}, 1000);
+</script>
+</section>
+<footer>
+    &copy; 2026 Николай и Валерия
+</footer>
+</body>
+</html>
